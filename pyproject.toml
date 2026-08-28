@@ -7,8 +7,9 @@ name = "data-drift-monitor"
 version = "0.1.0"
 description = "Detect distribution and missingness drift between two CSV datasets."
 readme = "README.md"
+authors = [{ name = "Trung Hieu Tran" }]
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 dependencies = []
 
 [project.optional-dependencies]
