@@ -6,6 +6,8 @@ Data Drift Monitor compares a reference CSV with a current CSV and reports chang
 
 It uses Population Stability Index (PSI) for numeric columns, Total Variation Distance (TVD) for categorical columns, and an explicit missingness check. Every result includes the underlying score, status, and summary statistics so an alert can be investigated rather than merely acknowledged.
 
+> Part of the [ML Reliability Toolkit](https://github.com/hieutran-tud/hieutran-tud), a set of focused Python tools for dependable data and machine-learning workflows.
+
 ## Quickstart
 
 ```bash
@@ -32,7 +34,13 @@ data-drift data/reference.csv data/current.csv \
 
 The command returns exit code `1` when schema changes or drift at the selected threshold is detected. Use `--fail-on watch` for a stricter gate.
 
-## Example output
+## Reproducible example
+
+Run the monitor against the versioned reference/current fixture pair included in this repository:
+
+```bash
+python -m data_drift examples/reference.csv examples/current.csv --columns plan,monthly_spend
+```
 
 The included reference/current datasets produce a drift signal:
 
