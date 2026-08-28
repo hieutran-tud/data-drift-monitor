@@ -8,6 +8,10 @@ It uses Population Stability Index (PSI) for numeric columns, Total Variation Di
 
 > Part of the [ML Reliability Toolkit](https://github.com/hieutran-tud/hieutran-tud), a set of focused Python tools for dependable data and machine-learning workflows.
 
+## When to use it
+
+Use it as a batch check before scoring or retraining when you need a transparent drift signal.
+
 ## Quickstart
 
 ```bash
@@ -34,7 +38,7 @@ data-drift data/reference.csv data/current.csv \
 
 The command returns exit code `1` when schema changes or drift at the selected threshold is detected. Use `--fail-on watch` for a stricter gate.
 
-## Reproducible example
+## Proof of use — reproducible example
 
 Run the monitor against the versioned reference/current fixture pair included in this repository:
 
