@@ -1,5 +1,7 @@
 # Data Drift Monitor
 
+[![CI](https://github.com/hieutran-tud/data-drift-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/hieutran-tud/data-drift-monitor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
 Data Drift Monitor compares a reference CSV with a current CSV and reports changes that can invalidate assumptions in a data or machine-learning pipeline.
 
 It uses Population Stability Index (PSI) for numeric columns, Total Variation Distance (TVD) for categorical columns, and an explicit missingness check. Every result includes the underlying score, status, and summary statistics so an alert can be investigated rather than merely acknowledged.
@@ -29,6 +31,18 @@ data-drift data/reference.csv data/current.csv \
 ```
 
 The command returns exit code `1` when schema changes or drift at the selected threshold is detected. Use `--fail-on watch` for a stricter gate.
+
+## Example output
+
+The included reference/current datasets produce a drift signal:
+
+```text
+$ data-drift examples/reference.csv examples/current.csv --columns plan,monthly_spend
+Data Drift Report
+Status: DRIFT
+Rows: reference=5, current=5
+```
+
 
 ## Thresholds
 
